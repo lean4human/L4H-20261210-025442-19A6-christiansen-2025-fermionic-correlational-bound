@@ -31,11 +31,11 @@
         "locator": "arXiv:2505.21167v1, §1.1, “A Conjecture for the Highly Correlated Regime,” Conjecture 3, printed and PDF p. 4.",
         "path": "README.md",
         "prior_credit": "Christiansen posed Conjecture 3 and proved the companion lower bound in Theorem 2. TrureTuring proves the conjectured upper bound with C = 5/8 in SourceCorrelationalBound.result at the cited revision. Its CompletedCorrelationalBound.completed_result and the two CanonicalRdmAndPadding identities supply the same estimate in occupation coordinates.",
-        "revision": "e24058e60aef2cbbd9964ccb7f602f420317f224",
-        "sha256": "1904f722998de85f08d26cf420eb9cc24a54bcb5a359ce88af4fa9e0e2c23ff7"
+        "revision": "0483088fd15d09fb9c01c6afc73bb6f3bd304ee2",
+        "sha256": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d"
       },
       "state": "preparing",
-      "target_digest": "1d65258c753c2a7fef61d38d66b7435d9ebec3e8fc00707e89c546c081308fdf"
+      "target_digest": "0413950f1e566a04bf00757a3eada9989c125ec0a36c637e5c1a8a9462cfbc71"
     }
   }
 }
