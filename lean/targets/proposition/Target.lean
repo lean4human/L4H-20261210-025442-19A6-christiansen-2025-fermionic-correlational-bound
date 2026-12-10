@@ -3,7 +3,7 @@ import Mathlib
 open scoped BigOperators Classical
 
 /-- Square-summable amplitudes in the Slater basis of the N-particle sector. -/
-abbrev Christiansen2025.Occupation (N : ℕ) :=
+noncomputable abbrev Christiansen2025.Occupation (N : ℕ) :=
   lp (fun _ : {s : Finset ℕ // s.card = N} => ℂ) 2
 
 /-- Coordinate of the ordered double annihilation, with the Slater sign. -/
