@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-025442-19A6-christiansen-2025-fermionic-correlational-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathfrak h$ be a separable complex Hilbert space. Let $\\Phi\\in\\bigwedge^2\\mathfrak h$ be a unit vector given in canonical form $\\Phi=\\sum_k\\lambda_k\\,u_k\\wedge v_k$. Prove that there is a universal constant $C>0$ such that for every even integer $N\\ge 2$ with $N\\lambda_{\\max}^2\\le 1$, the following upper bound holds for its two-body reduced density operator.\n\n$$\n\\sup_{\\Psi\\in\\bigwedge^N\\mathfrak h,\\ \\|\\Psi\\|=1}\n\\langle\\Phi,\\gamma_2^\\Psi\\Phi\\rangle\n\\le N\\left(1-\\frac{N-2}{2}\\sum_k\\lambda_k^4\n          +C(N\\lambda_{\\max}^2)^2\\right).\n$$\n\nEquivalently, the right-hand side bounds the expectation for every unit fermionic $N$-particle state $\\Psi$.",
+          "title": "Christiansen’s Conjecture 3 on the fermionic two-body correlational bound",
+          "value": "The bound controls the largest possible two-body expectation for a fixed pair state. Together with Theorem 2, it fixes the first correction to $N$ through $\\sum_k\\lambda_k^4$ with an error of order $N(N\\lambda_{\\max}^2)^2$."
+        },
+        "zh": {
+          "statement": "设 $\\mathfrak h$ 是可分复希尔伯特空间，$\\Phi\\in\\bigwedge^2\\mathfrak h$ 是以规范形式 $\\Phi=\\sum_k\\lambda_k\\,u_k\\wedge v_k$ 给出的单位向量。证明存在统一常数 $C>0$，使得对每个满足 $N\\lambda_{\\max}^2\\le 1$ 的偶整数 $N\\ge 2$，下式给出二体约化密度算子 $\\gamma_2^\\Psi$ 的期望上界。\n\n$$\n\\sup_{\\Psi\\in\\bigwedge^N\\mathfrak h,\\ \\|\\Psi\\|=1}\n\\langle\\Phi,\\gamma_2^\\Psi\\Phi\\rangle\n\\le N\\left(1-\\frac{N-2}{2}\\sum_k\\lambda_k^4\n          +C(N\\lambda_{\\max}^2)^2\\right).\n$$\n\n等价地，对每个单位范数的 $N$ 粒子费米态 $\\Psi$，其期望值都以上式右端为上界。",
+          "title": "Christiansen 关于费米子二体关联上界的猜想 3",
+          "value": "该上界控制固定配对态可取得的最大二体期望。结合定理 2，它确定了 $N$ 的一阶修正由 $\\sum_k\\lambda_k^4$ 给出，误差量级为 $N(N\\lambda_{\\max}^2)^2$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Martin Ravn Christiansen"
+        ],
+        "locator": "arXiv:2505.21167v1, §1.1, “A Conjecture for the Highly Correlated Regime,” Conjecture 3, printed and PDF p. 4.",
+        "path": "README.md",
+        "prior_credit": "Christiansen posed Conjecture 3 and proved the companion lower bound in Theorem 2. TrureTuring proves the conjectured upper bound with C = 5/8 in SourceCorrelationalBound.result at the cited revision. Its CompletedCorrelationalBound.completed_result and the two CanonicalRdmAndPadding identities supply the same estimate in occupation coordinates.",
+        "revision": "e24058e60aef2cbbd9964ccb7f602f420317f224",
+        "sha256": "1904f722998de85f08d26cf420eb9cc24a54bcb5a359ce88af4fa9e0e2c23ff7"
+      },
+      "state": "preparing",
+      "target_digest": "1d65258c753c2a7fef61d38d66b7435d9ebec3e8fc00707e89c546c081308fdf"
+    }
+  }
 }
