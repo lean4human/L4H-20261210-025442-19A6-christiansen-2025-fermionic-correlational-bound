@@ -24,6 +24,30 @@
           "value": "该上界控制固定配对态可取得的最大二体期望。结合定理 2，它确定了 $N$ 的一阶修正由 $\\sum_k\\lambda_k^4$ 给出，误差量级为 $N(N\\lambda_{\\max}^2)^2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed cap includes equality. N = 2 contracts to vacuum, and zero coefficients allow padding without changing the expectation.",
+        "correspondence": {
+          "conclusion": "The bound retains the factor N, negative fourth-moment correction with coefficient (N−2)/2, and positive C times the square of the cap quantity.",
+          "correspondence": "The ordered contractions in Slater coordinates give (2.4). The pointwise statement is equivalent to the supremum upper bound over all unit states.",
+          "definitions": "The normalized wedge and attained coefficient maximum follow pp. 2–3. The physical RDM follows (1.1) and its equivalent scalar is given by (2.4).",
+          "hypotheses": "A unit vector is supplied in canonical form. N is even and at least two and the product of N and the squared canonical maximum is at most one.",
+          "reviewer": "site-review-KEjLOX9yWECZzyFUQ2efTydNbo9BTyPD2h06yvL_mYg",
+          "scope": "The uniform bound covers the supplied canonical data in separable complex Hilbert spaces by isometric embedding, including finite dimensions and spectator modes.",
+          "source_statement": "Conjecture 3 in §1.1 on printed and PDF p. 4 of arXiv:2505.21167v1 asks for a universal upper bound on the physical two-body expectation."
+        },
+        "dependencies": "The correspondence uses source equations (1.1) and (2.3)–(2.4), an adapted Slater basis, square summability and the least-upper-bound property.",
+        "domains": "Coefficients are nonnegative real square-summable sequences of unit square mass. Particle states are complex ℓ² vectors over finite sets of size N.",
+        "evidence": {
+          "audit_sha256": "c98982a102796cde3cd74a76d9f2f32d6757a0b861ad782c0521d6b5fd5b1615",
+          "owner_pull_request": 1,
+          "proposal_sha256": "87d6f2538ae49aa18074d3c77967b1181e6d27977df2d88c019fe847238ca6d7"
+        },
+        "nonvacuity": "For every even N ≥ 2 choose N coefficients equal to 1/√N and zero elsewhere. A Slater basis vector then gives an admissible unit state at cap equality.",
+        "preparer": "site-publication-e24058e60aef2cbbd9964ccb7f602f420317f224",
+        "reviewer": "site-review-KEjLOX9yWECZzyFUQ2efTydNbo9BTyPD2h06yvL_mYg",
+        "source_sha256": "1904f722998de85f08d26cf420eb9cc24a54bcb5a359ce88af4fa9e0e2c23ff7",
+        "target_digest": "1d65258c753c2a7fef61d38d66b7435d9ebec3e8fc00707e89c546c081308fdf"
+      },
       "source": {
         "authors": [
           "Martin Ravn Christiansen"
@@ -34,7 +58,7 @@
         "revision": "e24058e60aef2cbbd9964ccb7f602f420317f224",
         "sha256": "1904f722998de85f08d26cf420eb9cc24a54bcb5a359ce88af4fa9e0e2c23ff7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d65258c753c2a7fef61d38d66b7435d9ebec3e8fc00707e89c546c081308fdf"
     }
   }
