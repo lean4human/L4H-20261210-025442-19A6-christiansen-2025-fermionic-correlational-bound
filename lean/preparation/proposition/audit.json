@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite canonical expansions are represented by zero extension. Infinite expansions converge in Hilbert norm.",
+      "clause": "canonical-vector",
+      "conclusion": "The adapted basis represents the same normalized vector through its canonical coefficients.",
+      "definitions": "The sequence of real coefficients represents Φ in the orthonormal normalized wedges of its canonical pairs.",
+      "dependencies": "The canonical-form proposition on p. 2 gives the wedge convention and coefficient data. Separability permits countable basis labels.",
+      "hypotheses": "The canonical pair modes are mutually orthonormal. Nonnegativity and unit square mass are retained explicitly in Lean.",
+      "nonvacuity": "Two coefficients equal to 1/√2 and all others zero give a normalized canonical vector satisfying the N = 2 cap.",
+      "quantifiers": "The one-particle space is separable and complex, and Φ ranges over unit vectors with a supplied canonical form.",
+      "scope_and_credit": "Christiansen supplies the canonical form in the hypothesis of Conjecture 3. The Lean result uses the supplied form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unit square mass gives a positive coefficient. Square summability leaves finitely many coefficients above half that positive value, so a greatest value exists.",
+      "clause": "coefficient-normalization-and-maximum",
+      "conclusion": "The cap and fourth moment use the same coefficients as the source expansion. Lean uses the attained maximum for the cap.",
+      "definitions": "Summable squares with sum one encode unit normalization. IsGreatest requires both membership in the range and dominance of every value.",
+      "dependencies": "The fourth powers are summable by comparison with the squares since each coefficient lies between zero and one.",
+      "hypotheses": "The wedge normalization and pairwise orthonormality yield square mass one in the source canonical expansion.",
+      "nonvacuity": "Uniform coefficients on N slots and zero on other slots attain the maximum 1/√N and satisfy the cap at equality.",
+      "quantifiers": "Nonnegativity holds at every index. Each quantified lambdaMax must be the greatest element of the range of coeff.",
+      "scope_and_credit": "Christiansen defines the canonical data on p. 2 and λmax before (1.4) on p. 3. The pinned source theorem also proves maximum attainment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The countable ambient space permits isometric padding even when the original dimension is odd. The extra pair slots carry zero coefficients.",
+      "clause": "countable-slater-sector",
+      "conclusion": "Map active pairs to slots (4k,4k+1) and embed the orthogonal complement into the free modes. The extended state and the pair contractions preserve their norms.",
+      "definitions": "The Hilbert basis has one vector for each finite subset of the mode indices of size N. Occupation is the complex ℓ² space of these amplitudes.",
+      "dependencies": "The exterior powers of the one-particle isometry preserve Slater amplitudes. Conversely the standard ℓ² space realizes each target input.",
+      "hypotheses": "The normalized canonical pairs extend to an adapted Hilbert basis. Separability allows the orthogonal complement to be indexed countably.",
+      "nonvacuity": "The cap and unit square mass force at least N nonzero coefficients, so there are enough one-particle modes to choose a unit Slater state.",
+      "quantifiers": "Every unit N-particle exterior state is included through its amplitudes in an adapted Slater basis.",
+      "scope_and_credit": "The adapted coordinates encode the fermionic sector from p. 1 and the pair modes from p. 2. The basis choice belongs to the formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the residual Slater index is the empty set. The trace convention at this endpoint is two.",
+      "clause": "physical-rdm-normalization",
+      "conclusion": "The factor two and the squared amplitudes in the N−2 particle sector give the normalized physical expectation tested on Φ.",
+      "definitions": "The physical two-body RDM in equation (1.1) has trace N(N−1). Equation (2.4) expresses its expectation as twice the squared contraction norm.",
+      "dependencies": "This scalar observable uses the trace normalization through (2.4), with each output coordinate computed in the normalized Slater basis.",
+      "hypotheses": "The normalized elementary wedge convention fixes the factor in the expectation of the RDM as defined in the paper.",
+      "nonvacuity": "At N = 2 with two equal coefficients and the first pair as Ψ, the physical expectation is one under both definitions.",
+      "quantifiers": "For each admissible N and unit Ψ the RDM in the expectation is the operator associated to that Ψ.",
+      "scope_and_credit": "Christiansen defines the physical RDM on p. 1. The Lean definition implements the expectation used in Conjecture 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If an annihilated mode is absent the contribution is zero. At N = 2 only the vacuum coordinate occurs in the outer sum.",
+      "clause": "ordered-pair-contraction",
+      "conclusion": "The inner series gives the weighted contraction on the residual occupation. The outer sum of squared absolute values implements (2.4).",
+      "definitions": "The ordered annihilations c(v_k)c(u_k) remove u_k first and v_k second. The two parity counts give the Slater signs from those removals.",
+      "dependencies": "Cauchy–Schwarz controls the inner series. Summing squared pair contractions over both indices counts at most N/2 occupied pairs per input occupation.",
+      "hypotheses": "Distinct removed modes lie outside the residual set. The guard requires their reinsertion to yield an input occupation of the correct size.",
+      "nonvacuity": "For a Slater vector supported on a single pair at N = 2, the surviving output amplitude is the coefficient of that pair.",
+      "quantifiers": "The pair sum ranges over every canonical pair, with one scalar output amplitude for each residual set of cardinality N−2.",
+      "scope_and_credit": "The ordering comes from Christiansen’s equations (2.3)–(2.4). The cited CanonicalRdmAndPadding lemmas connect the occupation-space definitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The parameter m = 1 realizes N = 2 and the non-strict inequality includes the endpoint of the cap.",
+      "clause": "uniform-constant-and-cap",
+      "conclusion": "One and the same positive constant supplies the bound across all admissible choices in the source.",
+      "definitions": "The natural parameter m gives N = 2m. The cap uses N times the square of the greatest canonical coefficient.",
+      "dependencies": "The map m ↦ 2m covers exactly the positive even particle numbers. Isometric padding preserves the cap across spaces.",
+      "hypotheses": "The particle number is even and at least two and the hypothesis is the closed cap N λmax² ≤ 1.",
+      "nonvacuity": "For each m ≥ 1, 2m equal nonzero coefficients of unit square mass give data at the endpoint of the cap.",
+      "quantifiers": "Lean places the existential positive real C outside the quantifiers over m, coefficients, their maximum and every state.",
+      "scope_and_credit": "Christiansen poses this existential statement on p. 4. The fixed TrureTuring result establishes it with witness 5/8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 2 the fourth-moment correction vanishes. Under cap equality the squared-cap term is exactly C inside the parentheses.",
+      "clause": "supremum-upper-bound",
+      "conclusion": "The relation is an upper bound. Lean preserves the sign and exponents of both correction terms and writes (N−2)/2 as m−1.",
+      "definitions": "The right-hand side has factor N, a subtraction of the fourth moment times (N−2)/2, and the additive squared-cap term with coefficient C.",
+      "dependencies": "The least-upper-bound property equates the nonempty supremum bound with the pointwise bound. Equation (2.4) identifies the scalar observable.",
+      "hypotheses": "The state is normalized. Particle parity, coefficient normalization, maximum attainment and the cap are the preceding hypotheses.",
+      "nonvacuity": "The cap and unit square mass allow a unit vector in the N-particle sector. The RDM expectation is finite by (2.4).",
+      "quantifiers": "The source takes the supremum over all unit Ψ in the N-particle sector with Φ fixed. Lean quantifies over those Ψ individually.",
+      "scope_and_credit": "Theorem 2 proves a lower bound. The upper bound for arbitrary unit states is Conjecture 3, for which TrureTuring supplies the fixed proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "87d6f2538ae49aa18074d3c77967b1181e6d27977df2d88c019fe847238ca6d7",
+  "repository": "lean4human/L4H-20261210-025442-19A6-christiansen-2025-fermionic-correlational-bound",
+  "reviewer_operation": "site-review-KEjLOX9yWECZzyFUQ2efTydNbo9BTyPD2h06yvL_mYg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 3 asks for one upper bound uniform over supplied canonical pair data and all even particle numbers within the closed cap. The frozen README specifies the pair form, RDM convention, normalization, maximum and the complete displayed bound. The Lean target includes all these data through the adapted Slater basis and the physical contraction identity (2.4). Isometric embedding preserves the state norm, the ordered contractions and the coefficient moments, including in the presence of spectator modes. The pointwise inequality preserves the supremum upper bound. Theorems 1 and 2 and equations (1.5)–(1.6) provide context for this single conjecture.",
+  "source_digest": "1904f722998de85f08d26cf420eb9cc24a54bcb5a359ce88af4fa9e0e2c23ff7",
+  "target_id": "proposition"
+}
