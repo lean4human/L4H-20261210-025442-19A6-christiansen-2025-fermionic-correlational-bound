@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathfrak h$ be a separable complex Hilbert space. Let $\\Phi\\in\\bigwedge^2\\mathfrak h$ be a unit vector given in canonical form $\\Phi=\\sum_k\\lambda_k\\,u_k\\wedge v_k$. Prove that there is a universal constant $C>0$ such that for every even integer $N\\ge 2$ with $N\\lambda_{\\max}^2\\le 1$, the following upper bound holds for its two-body reduced density operator.",
+      "id": "slater-domain",
+      "lean_fragment": "/-- Square-summable amplitudes in the Slater basis of the N-particle sector. -/\nnoncomputable abbrev Christiansen2025.Occupation (N : ℕ) :=\n  lp (fun _ : {s : Finset ℕ // s.card = N} => ℂ) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The modes $(u_k,v_k)_k$ form a mutually orthonormal family, $u\\wedge v=(u\\otimes v-v\\otimes u)/\\sqrt{2}$, $\\lambda_k\\ge 0$, $\\sum_k\\lambda_k^2=1$, and $\\lambda_{\\max}=\\max_k\\lambda_k$. The operator is defined by equation (1.1), with $\\operatorname{Tr}\\gamma_2^\\Psi=N(N-1)$. The Lean target uses a countable Slater basis in which the canonical pairs occupy modes $(2k,2k+1)$. The remaining modes can be represented in pairs with zero coefficient. Equation (2.4) gives the expectation as $2\\|B\\Psi\\|^2$, where $B=\\sum_k\\lambda_kc(v_k)c(u_k)$.",
+      "id": "canonical-coefficients",
+      "lean_fragment": "    ∀ (coeff : ℕ → ℝ), (∀ i, 0 ≤ coeff i) →\n      Summable (fun i => coeff i ^ 2) → (∑' i, coeff i ^ 2) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathfrak h$ be a separable complex Hilbert space. Let $\\Phi\\in\\bigwedge^2\\mathfrak h$ be a unit vector given in canonical form $\\Phi=\\sum_k\\lambda_k\\,u_k\\wedge v_k$. Prove that there is a universal constant $C>0$ such that for every even integer $N\\ge 2$ with $N\\lambda_{\\max}^2\\le 1$, the following upper bound holds for its two-body reduced density operator.",
+      "id": "uniform-constant-and-parity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (m : ℕ), 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathfrak h$ be a separable complex Hilbert space. Let $\\Phi\\in\\bigwedge^2\\mathfrak h$ be a unit vector given in canonical form $\\Phi=\\sum_k\\lambda_k\\,u_k\\wedge v_k$. Prove that there is a universal constant $C>0$ such that for every even integer $N\\ge 2$ with $N\\lambda_{\\max}^2\\le 1$, the following upper bound holds for its two-body reduced density operator.",
+      "id": "maximum-and-high-correlation-cap",
+      "lean_fragment": "    ∀ (lambdaMax : ℝ), IsGreatest (Set.range coeff) lambdaMax →\n      (2 * (m : ℝ)) * lambdaMax ^ 2 ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The modes $(u_k,v_k)_k$ form a mutually orthonormal family, $u\\wedge v=(u\\otimes v-v\\otimes u)/\\sqrt{2}$, $\\lambda_k\\ge 0$, $\\sum_k\\lambda_k^2=1$, and $\\lambda_{\\max}=\\max_k\\lambda_k$. The operator is defined by equation (1.1), with $\\operatorname{Tr}\\gamma_2^\\Psi=N(N-1)$. The Lean target uses a countable Slater basis in which the canonical pairs occupy modes $(2k,2k+1)$. The remaining modes can be represented in pairs with zero coefficient. Equation (2.4) gives the expectation as $2\\|B\\Psi\\|^2$, where $B=\\sum_k\\lambda_kc(v_k)c(u_k)$.",
+      "id": "two-body-expectation",
+      "lean_fragment": "/-- Coordinate of the ordered double annihilation, with the Slater sign. -/\nnoncomputable def Christiansen2025.pairCoordinate {N : ℕ}\n    (ψ : Christiansen2025.Occupation N) (i j : ℕ) (R : Finset ℕ) : ℂ :=\n  if h : i ≠ j ∧ i ∉ R ∧ j ∉ R ∧ (insert i (insert j R)).card = N then\n    (-1 : ℂ) ^ ((R.filter fun k => k < j).card +\n      ((insert j R).filter fun k => k < i).card) *\n      ψ ⟨insert i (insert j R), h.2.2.2⟩\n  else 0\n\n/-- The expectation of the physical two-body RDM by equation (2.4).\nThe canonical pair at index i uses modes 2*i and 2*i+1. -/\nnoncomputable def Christiansen2025.rayleigh {N : ℕ} (coeff : ℕ → ℝ)\n    (ψ : Christiansen2025.Occupation N) : ℝ :=\n  2 * ∑' R : {s : Finset ℕ // s.card = N - 2},\n    ‖∑' i, (coeff i : ℂ) * Christiansen2025.pairCoordinate ψ (2 * i) (2 * i + 1) R.val‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\sup_{\\Psi\\in\\bigwedge^N\\mathfrak h,\\ \\|\\Psi\\|=1}\n\\langle\\Phi,\\gamma_2^\\Psi\\Phi\\rangle\n\\le N\\left(1-\\frac{N-2}{2}\\sum_k\\lambda_k^4\n          +C(N\\lambda_{\\max}^2)^2\\right).\n$$\n\nEquivalently, the right-hand side bounds the expectation for every unit fermionic $N$-particle state $\\Psi$.",
+      "id": "rayleigh-upper-bound",
+      "lean_fragment": "    ∀ ψ : Christiansen2025.Occupation (2 * m), ‖ψ‖ = 1 →\n      Christiansen2025.rayleigh coeff ψ ≤\n        (2 * (m : ℝ)) *\n          (1 - ((m : ℝ) - 1) * (∑' i, coeff i ^ 4) + C * ((2 * (m : ℝ)) * lambdaMax ^ 2) ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0483088fd15d09fb9c01c6afc73bb6f3bd304ee2",
+  "reading": {
+    "en": {
+      "contribution": "The statement asks for a universal positive constant in an upper bound on the expectation over all unit fermionic states with an eligible even particle count. The bound subtracts a term determined by the sum of fourth powers of the canonical coefficients and allows an error quadratic in the particle count times the squared largest coefficient inside the overall particle-count factor.",
+      "credit": "Martin Ravn Christiansen posed Conjecture Three and established the companion lower bound in Theorem Two. Trureturing proved the upper bound with constant five eighths and formalized the corresponding occupation-space identities.",
+      "motivation": "The two-body expectation of a fixed fermionic pair state is constrained by how its canonical coefficients are spread. Christiansen’s lower estimate suggests the first correction in the highly correlated regime.",
+      "statement": "Let $\\mathfrak h$ be a separable complex Hilbert space. Let $\\Phi\\in\\bigwedge^2\\mathfrak h$ be a unit vector given in canonical form $\\Phi=\\sum_k\\lambda_k\\,u_k\\wedge v_k$. Prove that there is a universal constant $C>0$ such that for every even integer $N\\ge 2$ with $N\\lambda_{\\max}^2\\le 1$, the following upper bound holds for its two-body reduced density operator.\n\n$$\n\\sup_{\\Psi\\in\\bigwedge^N\\mathfrak h,\\ \\|\\Psi\\|=1}\n\\langle\\Phi,\\gamma_2^\\Psi\\Phi\\rangle\n\\le N\\left(1-\\frac{N-2}{2}\\sum_k\\lambda_k^4\n          +C(N\\lambda_{\\max}^2)^2\\right).\n$$\n\nEquivalently, the right-hand side bounds the expectation for every unit fermionic $N$-particle state $\\Psi$.",
+      "title": "Christiansen’s Conjecture 3 on the fermionic two-body correlational bound"
+    },
+    "zh": {
+      "contribution": "猜想要求一个统一的正常数，使每个符合高度关联条件的偶数粒子数和每个单位费米态都满足同一形式的期望上界。上界在粒子数这一整体因子内减去由规范系数四次方和决定的修正项，再加入由粒子数乘最大系数平方所得量的二次误差。",
+      "credit": "Martin Ravn Christiansen 提出猜想三，并在定理二中证明配套下界。Trureturing 以八分之五为常数证明了所猜想的上界，并形式化了对应的占据空间恒等式。",
+      "motivation": "固定费米子配对态的二体期望受规范系数分散程度的约束。Christiansen 的下界给出了高度关联区间内首项修正的形式。",
+      "statement": "设 $\\mathfrak h$ 是可分复希尔伯特空间，$\\Phi\\in\\bigwedge^2\\mathfrak h$ 是以规范形式 $\\Phi=\\sum_k\\lambda_k\\,u_k\\wedge v_k$ 给出的单位向量。证明存在统一常数 $C>0$，使得对每个满足 $N\\lambda_{\\max}^2\\le 1$ 的偶整数 $N\\ge 2$，下式给出二体约化密度算子 $\\gamma_2^\\Psi$ 的期望上界。\n\n$$\n\\sup_{\\Psi\\in\\bigwedge^N\\mathfrak h,\\ \\|\\Psi\\|=1}\n\\langle\\Phi,\\gamma_2^\\Psi\\Phi\\rangle\n\\le N\\left(1-\\frac{N-2}{2}\\sum_k\\lambda_k^4\n          +C(N\\lambda_{\\max}^2)^2\\right).\n$$\n\n等价地，对每个单位范数的 $N$ 粒子费米态 $\\Psi$，其期望值都以上式右端为上界。",
+      "title": "Christiansen 关于费米子二体关联上界的猜想 3"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-025442-19A6-christiansen-2025-fermionic-correlational-bound",
+  "review_scope": {
+    "boundary_cases": "The two-particle sector contracts to the vacuum and has zero fourth-moment correction coefficient. The cap includes equality. Zero coefficients and spare labels accommodate finite rank, odd dimension and spectator modes.",
+    "correspondence": {
+      "conclusion": "Each unit state satisfies the conjectured upper inequality with a positive constant uniform over admissible inputs. The factor outside the parenthesis is the particle count.",
+      "correspondence": "Choosing an adapted Slater basis sends the normalized state and canonical pair vector to occupation coordinates, preserving the expectation and the moment sums. The common countable model also realizes every admissible coordinate instance.",
+      "definitions": "The physical reduced density operator has trace equal to the particle count times one less than that count. The normalized wedge and ordered pair annihilation give twice the squared contraction norm.",
+      "hypotheses": "The supplied canonical coefficient family is nonnegative and has square mass one. The particle count is even and at least two, and the count times the squared largest coefficient is at most one.",
+      "reviewer": "site-review-TyT91i3v-PR4kO70pSZiYhWbFSOdvBY2p0W0nEaKUWs",
+      "scope": "The audit covers the full capped conjecture for every supplied canonical pair form. Theorem Two is complementary lower-bound context, and the stronger rational expression is discussed and refuted on pages three and four.",
+      "source_statement": "Martin Ravn Christiansen’s Conjecture Three on page four of the first arXiv version bounds the supremum of the two-body expectation for a fixed canonical unit pair state."
+    },
+    "dependencies": "The frozen target imports Mathlib. The semantic correspondence uses the Slater isometry and the source contraction identity. The registered upstream proof supplies the completed bound and two identities at its fixed revision.",
+    "domains": "Separable complex one-particle spaces embed isometrically into the square-summable sequence model. Place canonical pairs at reserved adjacent labels, map a basis of their orthogonal complement to unused labels and extend the state by zero.",
+    "nonvacuity": "For every allowed particle count, using that many nonzero canonical coefficients of equal magnitude satisfies the cap with equality and leaves a nonempty sector of unit particle states.",
+    "preparer": "site-publication-0483088fd15d09fb9c01c6afc73bb6f3bd304ee2",
+    "reviewer": "site-review-TyT91i3v-PR4kO70pSZiYhWbFSOdvBY2p0W0nEaKUWs",
+    "source_sha256": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d",
+    "target_digest": "0413950f1e566a04bf00757a3eada9989c125ec0a36c637e5c1a8a9462cfbc71"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Martin Ravn Christiansen"
+    ],
+    "locator": "arXiv:2505.21167v1, §1.1, “A Conjecture for the Highly Correlated Regime,” Conjecture 3, printed and PDF p. 4.",
+    "path": "README.md",
+    "prior_credit": "Christiansen posed Conjecture 3 and proved the companion lower bound in Theorem 2. TrureTuring proves the conjectured upper bound with C = 5/8 in SourceCorrelationalBound.result at the cited revision. Its CompletedCorrelationalBound.completed_result and the two CanonicalRdmAndPadding identities supply the same estimate in occupation coordinates.",
+    "revision": "0483088fd15d09fb9c01c6afc73bb6f3bd304ee2",
+    "sha256": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d"
+  },
+  "source_digest": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d",
+  "sources": {
+    "README.md": {
+      "sha256": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Classical\n\n/-- Square-summable amplitudes in the Slater basis of the N-particle sector. -/\nnoncomputable abbrev Christiansen2025.Occupation (N : ℕ) :=\n  lp (fun _ : {s : Finset ℕ // s.card = N} => ℂ) 2\n\n/-- Coordinate of the ordered double annihilation, with the Slater sign. -/\nnoncomputable def Christiansen2025.pairCoordinate {N : ℕ}\n    (ψ : Christiansen2025.Occupation N) (i j : ℕ) (R : Finset ℕ) : ℂ :=\n  if h : i ≠ j ∧ i ∉ R ∧ j ∉ R ∧ (insert i (insert j R)).card = N then\n    (-1 : ℂ) ^ ((R.filter fun k => k < j).card +\n      ((insert j R).filter fun k => k < i).card) *\n      ψ ⟨insert i (insert j R), h.2.2.2⟩\n  else 0\n\n/-- The expectation of the physical two-body RDM by equation (2.4).\nThe canonical pair at index i uses modes 2*i and 2*i+1. -/\nnoncomputable def Christiansen2025.rayleigh {N : ℕ} (coeff : ℕ → ℝ)\n    (ψ : Christiansen2025.Occupation N) : ℝ :=\n  2 * ∑' R : {s : Finset ℕ // s.card = N - 2},\n    ‖∑' i, (coeff i : ℂ) * Christiansen2025.pairCoordinate ψ (2 * i) (2 * i + 1) R.val‖ ^ 2\n\n/-- Christiansen's Conjecture 3 in countable occupation coordinates. -/\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧\n    ∀ (m : ℕ), 1 ≤ m →\n    ∀ (coeff : ℕ → ℝ), (∀ i, 0 ≤ coeff i) →\n      Summable (fun i => coeff i ^ 2) → (∑' i, coeff i ^ 2) = 1 →\n    ∀ (lambdaMax : ℝ), IsGreatest (Set.range coeff) lambdaMax →\n      (2 * (m : ℝ)) * lambdaMax ^ 2 ≤ 1 →\n    ∀ ψ : Christiansen2025.Occupation (2 * m), ‖ψ‖ = 1 →\n      Christiansen2025.rayleigh coeff ψ ≤\n        (2 * (m : ℝ)) *\n          (1 - ((m : ℝ) - 1) * (∑' i, coeff i ^ 4) + C * ((2 * (m : ℝ)) * lambdaMax ^ 2) ^ 2)\n",
+    "state": "preparing",
+    "target_digest": "0413950f1e566a04bf00757a3eada9989c125ec0a36c637e5c1a8a9462cfbc71"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite and odd-dimensional spaces embed in the countable one-particle model. Each unused coordinate has amplitude zero on states from the original space.",
+      "clause": "slater-domain",
+      "conclusion": "The coordinate identification preserves the particle state norm and lets the later binder range over all physical unit states.",
+      "definitions": "A Slater basis identifies the antisymmetric sector with square-summable complex amplitudes indexed by finite sets of the prescribed cardinality.",
+      "dependencies": "The mathematical identification uses orthonormal Slater bases and isometric inclusion. The frozen Lean carrier uses the standard Mathlib space of square-summable families.",
+      "hypotheses": "A supplied canonical orthonormal family can be completed to a countable basis. Any unused labels of the model can carry zero amplitudes.",
+      "nonvacuity": "For each allowed even particle number, a complex one-particle space of at least that dimension has a unit Slater determinant in the required sector.",
+      "quantifiers": "The space is an arbitrary separable complex Hilbert space and the occupation construction is available for each particle number.",
+      "scope_and_credit": "Christiansen starts with a separable Hilbert space on page one. The countable coordinate carrier is the formalization of that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero coefficients model unused slots. Spectator modes may occupy the complement of the supplied pairs, including an unpaired original mode placed next to an added mode.",
+      "clause": "canonical-coefficients",
+      "conclusion": "The coefficient hypotheses identify exactly the normalized canonical pair inputs after the one-particle basis has been chosen.",
+      "definitions": "The manuscript gives the wedge tensor divided by the square root of two. Its pair tensors are orthonormal, so the square mass is the norm squared of the canonical pair state.",
+      "dependencies": "The canonical form and normalized wedge on page two give the coefficient interpretation. In the reverse direction, any admissible model sequence defines a unit pair tensor.",
+      "hypotheses": "Mutual orthonormality is built into the choice of distinct adjacent standard basis modes for the pairs. The supplied series is represented by its coefficient sequence.",
+      "nonvacuity": "A finite sequence with the first two coefficients equal to the reciprocal square root of two and the others zero has square mass one.",
+      "quantifiers": "The target ranges over every real sequence with nonnegative terms, summable squares and square mass one. A finite sequence is included by zero extension.",
+      "scope_and_credit": "Christiansen states the canonical form and cites earlier attribution for the decomposition. The frozen proposition takes the canonical form as input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A half-count of one gives the two-particle case. The term with the fourth-power sum then has coefficient zero.",
+      "clause": "uniform-constant-and-parity",
+      "conclusion": "One constant works across all admissible instances of the upper bound, including all one-particle spaces through the common countable model.",
+      "definitions": "The natural number half-count is at least one. Twice this count ranges over exactly the positive even particle numbers in the ordinary two-body setting.",
+      "dependencies": "Universality across one-particle spaces follows by identifying each with a subspace of the countable model and transporting the relevant Rayleigh expectation.",
+      "hypotheses": "The frozen lower bound of two excludes the vacuum. The two-body operator and the source conjecture concern even particle numbers in this positive range.",
+      "nonvacuity": "There are admissible instances for each positive half-count. Taking exactly as many equal nonzero coefficients as particles attains the inclusive cap.",
+      "quantifiers": "The existence and positivity of the real constant precede the universal quantifiers over the particle half-count, coefficients, their maximum and the unit state.",
+      "scope_and_credit": "Christiansen asks for a positive constant independent of the canonical pair state. The value five eighths is supplied by the subsequent Trureturing proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality in the cap is admissible. The square-mass normalization forces a positive maximum even when infinitely many coefficients are zero.",
+      "clause": "maximum-and-high-correlation-cap",
+      "conclusion": "The hypothesis is the particle number times the square of the attained maximum bounded above by one, as in Conjecture Three.",
+      "definitions": "Being greatest in the range requires both membership and domination. It represents the attained maximum of the coefficients on manuscript line twenty-two.",
+      "dependencies": "Square summability and unit square mass ensure the attained maximum. The greatest-element binder then admits exactly that unique value.",
+      "hypotheses": "A nonnegative sequence of square mass one has positive supremum. Only finitely many coefficients exceed half that supremum, so the maximum is attained.",
+      "nonvacuity": "For a given even particle number, equal coefficients on that many pairs attain the cap. Enlarging this finite support with equal coefficients makes the cap strict.",
+      "quantifiers": "For each admissible sequence, the target takes any real value that is greatest in its range and applies the inclusive high-correlation cap.",
+      "scope_and_credit": "The cap and the maximum belong to Christiansen’s original highly correlated regime. The dossier records estimates outside this regime as a later extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For two particles the residual set is empty. A forbidden removal contributes zero, and zero-weight pairs preserve spectator states without adding to the contraction.",
+      "clause": "two-body-expectation",
+      "conclusion": "The coordinate functional is the expectation of the physical two-body reduced density operator with the trace normalization of equation one point one.",
+      "definitions": "The inner sum represents ordered annihilation of the first and then the second mode of a pair with the Slater sign. The outer sum is twice the squared contraction norm.",
+      "dependencies": "Equation two point three defines the contraction and equation two point four supplies the factor two. Square summability and the finite particle count control both sums.",
+      "hypotheses": "Distinct mode labels, absence of the removed modes in the residual set and the original occupation count specify the valid contraction coordinates.",
+      "nonvacuity": "A determinant occupying one positive-weight canonical pair, and otherwise suitable spectator modes, has a nonzero contribution after that pair is removed.",
+      "quantifiers": "The formula computes a Rayleigh expectation for each occupied state by summing over all residual occupations and all canonical pair modes.",
+      "scope_and_credit": "The contraction identity and the trace normalization are Christiansen’s conventions. Trureturing records the matching countable and completed occupation identities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At two particles the fourth-power correction vanishes. The same inequality covers an attained cap and states involving unweighted spectator modes.",
+      "clause": "rayleigh-upper-bound",
+      "conclusion": "The inequality is an upper bound with overall factor equal to the particle number. The fourth-power correction is subtracted and the positive constant multiplies the square of the capped quantity.",
+      "definitions": "For a fixed pair state, an upper bound on the supremum is equivalent to the same bound on each Rayleigh value. A unit particle vector has norm one in Slater coordinates.",
+      "dependencies": "The two-body expectation uses the earlier contraction definition. Twice the natural half-count makes its real value minus one equal to the source coefficient of the fourth-power sum.",
+      "hypotheses": "The squared-maximum cap stays in force and ensures enough positive pair coefficients for the physical particle sector to contain unit states.",
+      "nonvacuity": "The finite equal-coefficient examples yield nonempty unit sectors. The physical Rayleigh values are bounded real numbers and therefore have a real supremum.",
+      "quantifiers": "The final inequality holds for every unit vector of the even antisymmetric particle sector under the prior hypotheses on the pair state.",
+      "scope_and_credit": "This is Christiansen’s Conjecture Three. Theorem Two provides the companion lower estimate, and Trureturing establishes the conjectured upper inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "33ef0b36dc8a0f707d4dbddf5dec8c078f35794fe2f2b4d5932c84ca423305c5",
+  "repository": "lean4human/L4H-20261210-025442-19A6-christiansen-2025-fermionic-correlational-bound",
+  "reviewer_operation": "site-review-TyT91i3v-PR4kO70pSZiYhWbFSOdvBY2p0W0nEaKUWs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the full Conjecture Three on page four of Christiansen’s first arXiv version, including both state domains, the supplied canonical form, a uniform positive constant, parity, the attained maximum and cap, the physical normalization, and the upper inequality for each unit state. Equations one point one, two point three and two point four and the canonical-form proposition on page two fix the meanings of the expressions. An adapted embedding preserves all terms, and every coordinate instance has a physical realization in the countable Hilbert space.",
+  "source_digest": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d",
+  "target_id": "proposition"
+}

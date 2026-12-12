@@ -24,6 +24,30 @@
           "value": "该上界控制固定配对态可取得的最大二体期望。结合定理 2，它确定了 $N$ 的一阶修正由 $\\sum_k\\lambda_k^4$ 给出，误差量级为 $N(N\\lambda_{\\max}^2)^2$。"
         }
       },
+      "review": {
+        "boundary_cases": "The two-particle sector contracts to the vacuum and has zero fourth-moment correction coefficient. The cap includes equality. Zero coefficients and spare labels accommodate finite rank, odd dimension and spectator modes.",
+        "correspondence": {
+          "conclusion": "Each unit state satisfies the conjectured upper inequality with a positive constant uniform over admissible inputs. The factor outside the parenthesis is the particle count.",
+          "correspondence": "Choosing an adapted Slater basis sends the normalized state and canonical pair vector to occupation coordinates, preserving the expectation and the moment sums. The common countable model also realizes every admissible coordinate instance.",
+          "definitions": "The physical reduced density operator has trace equal to the particle count times one less than that count. The normalized wedge and ordered pair annihilation give twice the squared contraction norm.",
+          "hypotheses": "The supplied canonical coefficient family is nonnegative and has square mass one. The particle count is even and at least two, and the count times the squared largest coefficient is at most one.",
+          "reviewer": "site-review-TyT91i3v-PR4kO70pSZiYhWbFSOdvBY2p0W0nEaKUWs",
+          "scope": "The audit covers the full capped conjecture for every supplied canonical pair form. Theorem Two is complementary lower-bound context, and the stronger rational expression is discussed and refuted on pages three and four.",
+          "source_statement": "Martin Ravn Christiansen’s Conjecture Three on page four of the first arXiv version bounds the supremum of the two-body expectation for a fixed canonical unit pair state."
+        },
+        "dependencies": "The frozen target imports Mathlib. The semantic correspondence uses the Slater isometry and the source contraction identity. The registered upstream proof supplies the completed bound and two identities at its fixed revision.",
+        "domains": "Separable complex one-particle spaces embed isometrically into the square-summable sequence model. Place canonical pairs at reserved adjacent labels, map a basis of their orthogonal complement to unused labels and extend the state by zero.",
+        "evidence": {
+          "audit_sha256": "1605e51d60eb04b15c582b7a01f0417a51bc045f75f6bb2da0456478592c65a6",
+          "owner_pull_request": 2,
+          "proposal_sha256": "33ef0b36dc8a0f707d4dbddf5dec8c078f35794fe2f2b4d5932c84ca423305c5"
+        },
+        "nonvacuity": "For every allowed particle count, using that many nonzero canonical coefficients of equal magnitude satisfies the cap with equality and leaves a nonempty sector of unit particle states.",
+        "preparer": "site-publication-0483088fd15d09fb9c01c6afc73bb6f3bd304ee2",
+        "reviewer": "site-review-TyT91i3v-PR4kO70pSZiYhWbFSOdvBY2p0W0nEaKUWs",
+        "source_sha256": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d",
+        "target_digest": "0413950f1e566a04bf00757a3eada9989c125ec0a36c637e5c1a8a9462cfbc71"
+      },
       "source": {
         "authors": [
           "Martin Ravn Christiansen"
@@ -34,7 +58,7 @@
         "revision": "0483088fd15d09fb9c01c6afc73bb6f3bd304ee2",
         "sha256": "cd0ba3209a4df90829ea02e4aae694d5a4a3918a72a11edbaeb430ee6f892d9d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0413950f1e566a04bf00757a3eada9989c125ec0a36c637e5c1a8a9462cfbc71"
     }
   }
